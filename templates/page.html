@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block bodyattrs %}data-page="{{ page }}" data-just-in="{{ 1 if just_logged_in else 0 }}" data-onboarding="{{ 1 if onboarding else 0 }}"{% endblock %}
+{% block body %}
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+    <div class="sb-brand">
+      <svg class="brand-mark"><use href="#i-brand"/></svg>
+      <div class="brand-word">QORLITH<small>LEVEL UP YOUR LIFE</small></div>
+    </div>
+    <nav class="sb-nav">
+      {% set groups = {'core': 'OPERATIONS', 'game': 'CHARACTER', 'system': 'SYSTEM'} %}
+      {% set ns = namespace(last='') %}
+      {% for key, path, title, code, icon, group in nav %}
+        {% if group != ns.last %}<div class="sb-group"><span>// {{ groups[group] }}</span></div>{% set ns.last = group %}{% endif %}
+        <a class="sb-link {{ 'active' if key == page }}" href="{{ path }}" data-tip-nav="{{ title }}" data-key="{{ key }}" {{ 'aria-current=page' if key == page }}>
+          <svg class="ic"><use href="#i-{{ icon }}"/></svg>
+          <span class="sb-label">{{ title }}</span>
+          <span class="sb-code ltr">{{ '%02d' % loop.index }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+    <div class="sb-foot">
+      <button class="btn ghost sm grow desk-only" id="sb-toggle" type="button" aria-label="جمع‌کردن سایدبار"><svg class="ic sm"><use href="#i-collapse"/></svg><span class="txt">جمع کردن</span></button>
+      <form method="post" action="{{ url_for('auth.logout') }}" class="grow">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="btn ghost sm block" type="submit"><svg class="ic sm"><use href="#i-logout"/></svg><span class="txt">خروج</span></button>
+      </form>
+    </div>
+  </aside>
+  <div class="sb-scrim hidden" id="sb-scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="sb-open" type="button" aria-label="باز کردن منو"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <button class="icon-btn desk-only tablet-toggle" id="sb-expand" type="button" aria-label="منو" style="display:none"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="tb-title"><span class="code">{{ page_code }}</span><h1>{{ page_title }}</h1></div>
+      <button class="tb-search" id="open-cmdk" type="button" aria-label="جست‌وجوی سریع">
+        <svg class="ic sm"><use href="#i-search"/></svg><span>جست‌وجو یا دستور…</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="tb-spacer"></div>
+      <div class="tb-clock desk-only"><div class="t" id="clock-t">--:--:--</div><div class="d" id="clock-d">&nbsp;</div></div>
+      <a class="tb-xp desk-only" id="tb-xp" href="/profile" aria-label="سطح و XP">
+        <div class="lvl-badge"><div><small>LV</small><span id="tb-lvl">1</span></div></div>
+        <div class="meta"><div class="row"><span id="tb-xp-t">0 XP</span><span id="tb-xp-n"></span></div><div class="bar thin"><i id="tb-xp-bar"></i></div></div>
+      </a>
+      <button class="icon-btn" id="notif-btn" type="button" aria-label="اعلان‌ها" aria-haspopup="true"><svg class="ic"><use href="#i-bell"/></svg><span class="pip hidden" id="notif-pip">0</span></button>
+      <button class="icon-btn acc-btn" id="quick-add" type="button" aria-label="افزودن سریع" data-tip="افزودن سریع (N)"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <a class="avatar desk-only" href="/profile" id="tb-avatar" aria-label="پروفایل"><svg class="ic"><use href="#i-eye"/></svg></a>
+    </header>
+    <main class="content" id="content" tabindex="-1">
+      <div class="sk sk-block"></div><div class="sk sk-line w80"></div><div class="sk sk-line w60"></div>
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="ناوبری موبایل">
+  <a href="/" class="{{ 'on' if page == 'command_center' }}"><svg class="ic"><use href="#i-command"/></svg>مرکز</a>
+  <a href="/planner" class="{{ 'on' if page == 'planner' }}"><svg class="ic"><use href="#i-planner"/></svg>برنامه</a>
+  <button type="button" class="fab" id="fab-add" aria-label="افزودن"><span class="b"><svg class="ic lg"><use href="#i-plus"/></svg></span></button>
+  <a href="/habits" class="{{ 'on' if page == 'habits' }}"><svg class="ic"><use href="#i-habits"/></svg>عادت‌ها</a>
+  <a href="/focus" class="{{ 'on' if page == 'focus' }}"><svg class="ic"><use href="#i-focus"/></svg>تمرکز</a>
+</nav>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/' ~ page ~ '.js') }}?v={{ app_version }}"></script>
+{% endblock %}

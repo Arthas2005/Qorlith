@@ -1,0 +1,15 @@
+{% extends 'auth/_layout.html' %}
+{% block title %}ورود{% endblock %}
+{% block form %}
+<h1>ورود به QORLITH</h1>
+<p class="lead">مأموریت امروزت منتظر است.</p>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form method="post" class="stack" style="gap:14px" autocomplete="on">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="field"><label for="u">نام کاربری یا ایمیل</label><input class="input ltr" id="u" name="username" value="{{ username }}" required autofocus autocomplete="username" maxlength="64"></div>
+  <div class="field"><label for="p">رمز عبور</label><input class="input ltr" id="p" type="password" name="password" required autocomplete="current-password"></div>
+  <label class="check"><input type="checkbox" name="remember" checked> مرا به خاطر بسپار</label>
+  <button class="btn primary block" type="submit">ورود</button>
+</form>
+{% if allow_register %}<p class="muted" style="margin-top:20px">حساب نداری؟ <a class="acc" href="{{ url_for('auth.register') }}">ثبت‌نام</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+{%- set s = g.settings if g.get('settings') else {} -%}
+{%- set theme = s.get('theme','dark') -%}
+<html lang="fa" dir="rtl" data-theme="{{ 'dark' if theme == 'auto' else theme }}" data-theme-pref="{{ theme }}" data-accent="{{ s.get('accent','red') }}"
+      data-fx="{{ 'on' if s.get('effects', 1) else 'off' }}" data-motion="{{ 'reduced' if (s.get('reduced_motion') or not s.get('animations',1)) else 'auto' }}"
+      data-contrast="{{ 'high' if s.get('high_contrast') else 'normal' }}" style="--fs: {{ (s.get('font_scale',100) / 100) }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090B">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>{% block title %}QORLITH{% endblock %} · QORLITH</title>
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ url_for('static', filename='fonts/Vazirmatn-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ app_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}?v={{ app_version }}">
+{% block head %}{% endblock %}
+</head>
+<body {% block bodyattrs %}{% endblock %}>
+{% include 'partials/icons.html' %}
+{% block body %}{% endblock %}
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/core.js') }}?v={{ app_version }}"></script>
+<script src="{{ url_for('static', filename='js/forms.js') }}?v={{ app_version }}"></script>
+<script src="{{ url_for('static', filename='js/eye.js') }}?v={{ app_version }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

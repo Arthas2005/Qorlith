@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block bodyattrs %}data-page="auth"{% endblock %}
+{% block body %}
+<div class="auth">
+  <section class="auth-visual" aria-hidden="true">
+    <div class="row"><svg class="brand-mark" style="width:42px;height:42px"><use href="#i-brand"/></svg><div class="brand-word" style="font-size:1.6rem">QORLITH</div></div>
+    <div class="eye-stage"><div class="eye-wrap" id="auth-eye" data-eye="large"></div></div>
+    <div>
+      <div class="tag">LEVEL UP<br><em>YOUR LIFE.</em></div>
+      <div class="telemetry" style="margin-top:22px"><span>SYS // ONLINE</span><span>OPERATOR INTERFACE v{{ app_version }}</span><span>SIGNAL: STABLE</span></div>
+    </div>
+  </section>
+  <section class="auth-form"><div class="box">
+    <svg class="brand-mark" style="width:30px;height:30px"><use href="#i-brand"/></svg>
+    {% block form %}{% endblock %}
+  </div></section>
+</div>
+{% endblock %}

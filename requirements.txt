@@ -1,0 +1,4 @@
+Flask>=3.0,<4
+Werkzeug>=3.0
+# Time-zone database for hosts without system tz data (cPanel/CloudLinux often lack it)
+tzdata

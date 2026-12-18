@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}خطا {{ code }}{% endblock %}
+{% block bodyattrs %}data-page="error"{% endblock %}
+{% block body %}
+<div class="auth" style="grid-template-columns:1fr"><section class="auth-form"><div class="box" style="text-align:center">
+  <div class="eye-wrap" data-eye="small" style="margin:0 auto 10px"></div>
+  <div class="hud acc" style="font-size:3.4rem">{{ code }}</div>
+  <h1>{{ message }}</h1>
+  <p class="lead">اگر مشکل ادامه داشت، دوباره وارد شو.</p>
+  <a class="btn primary" href="/">بازگشت به مرکز فرماندهی</a>
+</div></section></div>
+{% endblock %}

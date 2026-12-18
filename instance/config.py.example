@@ -1,0 +1,13 @@
+# Copy to instance/config.py (the instance folder must stay OUTSIDE public_html).
+# Everything here is optional; QORLITH works fully without it.
+
+# SECRET_KEY = "..."   # normally auto-generated into instance/secret_key on first run
+
+# Optional external AI (OpenAI-compatible). Without a key the built-in offline
+# planner is used. The key lives ONLY on the server and is never sent to the browser.
+# AI_API_KEY = "sk-..."
+# AI_API_BASE = "https://api.openai.com/v1"
+# AI_MODEL = "gpt-4o-mini"
+
+# Set to False to close registration after you created your account.
+# ALLOW_REGISTRATION = True

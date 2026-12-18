@@ -1,0 +1,23 @@
+{% extends 'auth/_layout.html' %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block form %}
+<h1>ساخت حساب</h1>
+<p class="lead">شخصیت خودت را بساز و از سطح ۱ شروع کن.</p>
+{% if closed %}<div class="alert">ثبت‌نام در این سرور بسته است.</div>
+{% else %}
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form method="post" class="stack" style="gap:12px">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="timezone" id="tz" value="{{ form.get('timezone','') }}">
+  <div class="field"><label for="un">نام کاربری</label><input class="input ltr" id="un" name="username" value="{{ form.get('username','') }}" required minlength="3" maxlength="32" autocomplete="username" pattern="[A-Za-z0-9_.\-]{3,32}"><span class="help">حروف انگلیسی، عدد، نقطه، _ و -</span></div>
+  <div class="field"><label for="dn">نام نمایشی</label><input class="input" id="dn" name="display_name" value="{{ form.get('display_name','') }}" maxlength="60"></div>
+  <div class="field"><label for="em">ایمیل (اختیاری)</label><input class="input ltr" id="em" type="email" name="email" value="{{ form.get('email','') }}" autocomplete="email"></div>
+  <div class="form-grid">
+    <div class="field"><label for="pw">رمز عبور</label><input class="input ltr" id="pw" type="password" name="password" required minlength="8" autocomplete="new-password"></div>
+    <div class="field"><label for="pw2">تکرار رمز</label><input class="input ltr" id="pw2" type="password" name="password2" required minlength="8" autocomplete="new-password"></div>
+  </div>
+  <button class="btn primary block" type="submit">شروع ماجرا</button>
+</form>
+{% endif %}
+<p class="muted" style="margin-top:20px">حساب داری؟ <a class="acc" href="{{ url_for('auth.login') }}">ورود</a></p>
+{% endblock %}
